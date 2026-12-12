@@ -1,0 +1,13 @@
+# Local evidence and large artifacts
+local/
+private/
+downloads/
+firmware/
+*.img
+*.bin
+*.tar.gz
+*.tgz
+*.zip
+*.log
+*.key
+.env
