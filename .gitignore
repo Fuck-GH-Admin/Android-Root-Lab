@@ -11,3 +11,21 @@ firmware/
 *.log
 *.key
 .env
+
+# New local lab sessions and build outputs
+/lab/logs/
+/lab/checkpoints/
+/lab/runs/*
+!/lab/runs/20261212-225844-ose9cujk/
+!/lab/runs/20261212-230636-o15w3m7h/
+!/lab/runs/20261212-231246-q160d0v_/
+!/lab/runs/20261212-231609-cq1m6x2t/
+!/lab/runs/20261213-105526-orxmfk0u/
+/lab/Android-Root-Lab-firmware/SH-51A/03.00.02/source/
+/lab/Android-Root-Lab-firmware/SH-51A/drivers/linux/bin/
+/lab/Android-Root-Lab-firmware/SH-51A/drivers/linux/lib/
+/lab/scripts/edl/receive
+/lab/**/*.pdf
+/lab/**/*.tar.bz2
+/lab/**/*.jsonl
+__pycache__/

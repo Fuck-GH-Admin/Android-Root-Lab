@@ -1,0 +1,2 @@
+# Sharp AQUOS R5G SH-51A in USB debugging mode.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04dd", ATTR{idProduct}=="9dfb", ENV{ID_USB_INTERFACES}=="*:ff4201:*", TAG+="uaccess"

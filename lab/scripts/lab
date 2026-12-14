@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""SH-51A 本地只读检查。不会重启手机或切换槽位。"""
+import argparse
+from datetime import datetime
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT/'runs'
+LOGS = ROOT/'logs'
+DEVICE = ROOT / 'Android-Root-Lab-firmware' / 'SH-51A'
+BASE = DEVICE / '03.00.06' / 'slot-edl-20261212'
+CHECKS = [ROOT]
+USB = {'04dd:9dfb':'Sharp Android', '04dd:9e02':'Sharp Android',
+       '18d1:4ee0':'Fastboot USB', '05c6:9008':'Qualcomm 9008'}
+PROPS = ('ro.product.model','ro.build.version.release','ro.build.display.id',
+         'ro.boot.slot_suffix','ro.boot.flash.locked','ro.boot.verifiedbootstate',
+         'sys.boot_completed')
+
+
+def sync_dir(path):
+    fd = os.open(path, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def record(event):
+    LOGS.mkdir(exist_ok=True)
+    sync_dir(ROOT)
+    now = datetime.now().astimezone()
+    with (LOGS/f'{now:%Y-%m-%d}.log').open('a') as log:
+        log.write(f'{now.isoformat(timespec="seconds")} {event}\n')
+        log.flush()
+        os.fsync(log.fileno())
+    sync_dir(LOGS)
+
+
+def save(path, data):
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    sync_dir(path.parent)
+
+
+def resume():
+    progress = ROOT/'PROGRESS.md'
+    if progress.exists() and progress.stat().st_size:
+        print(progress.read_text(errors='replace'))
+    else:
+        print('进度文件不可用，可核对 checkpoints 中的本地备份。')
+    partial = sorted(RUNS.glob('*.partial'))
+    for folder in partial:
+        print('未完成或仍在采集', folder.name)
+    for folder in sorted(RUNS.glob('*/'), reverse=True):
+        if folder.suffix == '.partial':
+            continue
+        manifest = folder/'SHA256SUMS'
+        if manifest.is_file() and manifest.stat().st_size and not subprocess.run(
+                ['sha256sum','--strict','--status','-c','SHA256SUMS'],cwd=folder).returncode:
+            print('最近一次校验通过的快照', folder.name)
+            print((folder/'status.txt').read_text())
+            break
+        print('校验失败', folder.name)
+    logs = sorted(LOGS.glob('*.log'))
+    if logs:
+        print('最近事件')
+        print('\n'.join(logs[-1].read_text(errors='replace').splitlines()[-8:]))
+
+
+def usb():
+    rows = []
+    for dev in sorted(Path('/sys/bus/usb/devices').glob('*-*')):
+        if ':' in dev.name:
+            continue
+        try:
+            ident = ':'.join((dev/key).read_text().strip() for key in ['idVendor','idProduct'])
+            if ident not in USB:
+                continue
+            speed = (dev/'speed').read_text().strip()
+            drivers = sorted(p.resolve().name for p in dev.glob('*:*/driver'))
+            rows.append(f"{dev.name} {ident} {USB[ident]} {speed} Mbit/s {','.join(drivers) or '-'}")
+        except OSError:
+            continue
+    return ' | '.join(rows) or '未检测到已记录的 USB 模式'
+
+
+def adb(*args):
+    result = subprocess.run(['adb','-d',*args], capture_output=True, text=True, timeout=12)
+    if result.returncode:
+        raise RuntimeError('ADB 查询失败，请检查是否只有一台已授权的 USB 设备连接。')
+    return result.stdout
+
+
+def status():
+    lines = adb('shell','for k in ' + ' '.join(PROPS) + '; do echo "$k=$(getprop "$k")"; done')
+    props = dict(line.split('=',1) for line in lines.splitlines() if '=' in line)
+    if props.get('ro.product.model') != 'SH-51A':
+        raise RuntimeError('目标不是 SH-51A，已停止。')
+    return props
+
+
+def snapshot(info):
+    if info.get('sys.boot_completed') != '1':
+        raise RuntimeError('Android 尚未启动完成。')
+    RUNS.mkdir(exist_ok=True)
+    sync_dir(ROOT)
+    pending = Path(tempfile.mkdtemp(prefix=datetime.now().strftime('%Y%m%d-%H%M%S-'),
+                                    suffix='.partial', dir=RUNS))
+    sync_dir(RUNS)
+    dest = pending.with_suffix('')
+    record(f'开始采集 {pending.name}')
+    data = {'status.txt': ''.join(f'{k}={info[k]}\n' for k in PROPS).encode()}
+    save(pending/'status.txt',data['status.txt'])
+    for index in (0,1):
+        key = f'lpdump-{index}.txt'
+        table = adb('shell','lpdump',f'--slot={index}')
+        if not table.startswith(f'Slot {index}:') or 'Super partition layout:' not in table:
+            raise RuntimeError(f'元数据 {index} 不完整，已保留前面的记录。')
+        data[key] = table.encode()
+        save(pending/key,data[key])
+        same = (BASE/key).read_bytes() == data[key]
+        record(f'{pending.name} {key} 基线一致={same}')
+        print(f'{key} 与 2026-12-12 基线' + ('一致' if same else '有差异，请核对文本'))
+    if info != status():
+        raise RuntimeError('采集前后设备状态不同，已保留未完成记录。')
+    save(pending/'SHA256SUMS',''.join(f'{hashlib.sha256(b).hexdigest()}  {n}\n' for n,b in data.items()).encode())
+    pending.rename(dest)
+    sync_dir(RUNS)
+    record(f'采集完成 {dest.name}')
+    print(dest)
+
+
+def verify():
+    failures = 0
+    for folder in CHECKS + sorted(RUNS.glob('*/')) + sorted((ROOT/'checkpoints').glob('*/')):
+        if folder.suffix == '.partial':
+            print('未完成或仍在采集，未纳入完整快照校验',folder.name)
+            continue
+        print(folder.relative_to(ROOT), flush=True)
+        result = subprocess.run(['sha256sum','--strict','--check','SHA256SUMS'],cwd=folder)
+        failures += bool(result.returncode)
+    if failures:
+        raise RuntimeError(f'{failures} 组校验失败。')
+
+
+def main():
+    os.umask(0o077)
+    cli = argparse.ArgumentParser(description=__doc__)
+    sub = cli.add_subparsers(dest='action',required=True)
+    for key,helptext in [('resume','离线查看进度、最近的有效快照和未完成记录'),
+                         ('status','USB 及 Android 启动状态'),('usb','查看 USB 模式'),
+                         ('snapshot','保存两份分区表和启动状态并对比基线'),('verify','离线核对各份 SHA256SUMS')]:
+        sub.add_parser(key,help=helptext)
+    watch = sub.add_parser('watch',help='仅监测 USB 变化，默认 90 秒')
+    watch.add_argument('seconds', type=int,nargs='?',default=90)
+    args = cli.parse_args()
+    if args.action == 'resume':
+        resume()
+    elif args.action == 'verify':
+        verify()
+    elif args.action == 'watch':
+        if args.seconds <= 0:
+            cli.error('监测时长必须大于 0 秒')
+        end = time.monotonic() + args.seconds
+        last = None
+        record(f'开始监测 USB {args.seconds} 秒')
+        while time.monotonic() < end:
+            current = usb()
+            if current != last:
+                record(current)
+                print(datetime.now().isoformat(timespec='seconds'),current,flush=True)
+                last = current
+            time.sleep(0.25)
+        record('监测完成')
+    else:
+        print(usb(),flush=True)
+        if args.action in ('status','snapshot'):
+            info = status()
+            record(' '.join(f'{k}={info.get(k,"")}' for k in PROPS))
+            for key in PROPS:
+                print(f'{key}={info.get(key,"")}')
+            if args.action == 'snapshot':
+                snapshot(info)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError,RuntimeError,subprocess.TimeoutExpired,KeyError) as exc:
+        sys.exit(str(exc))
+    except KeyboardInterrupt:
+        sys.exit(130)

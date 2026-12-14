@@ -1,0 +1,3 @@
+23:13:41 04dd:9e02 480 Mbit/s
+23:14:08 disconnected
+23:15:56 04dd:9e02 480 Mbit/s

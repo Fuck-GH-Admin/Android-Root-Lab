@@ -1,0 +1,7 @@
+2026-12-12 22:53:35 +0800
+ro.product.model=SH-51A
+ro.boot.slot_suffix=_b
+ro.boot.flash.locked=1
+ro.boot.verifiedbootstate=green
+ro.build.fingerprint=DOCOMO/SH-51A/SH-51A:12/S3290/03.00.06:user/release-keys
+sys.boot_completed=1

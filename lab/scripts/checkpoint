@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""在工作区内保存一份精简进度归档，保留已有版本。"""
+from datetime import datetime
+import hashlib
+import os
+from pathlib import Path
+import runpy
+import tarfile
+import tempfile
+
+os.umask(0o077)
+root = Path(__file__).resolve().parents[1]
+lab = runpy.run_path(str(root/'scripts/lab'))
+target = root/'checkpoints'
+target.mkdir(exist_ok=True)
+lab['sync_dir'](root)
+tmp = Path(tempfile.mkdtemp(prefix=datetime.now().strftime('%Y%m%d-%H%M%S-'),suffix='.partial',dir=target))
+lab['sync_dir'](target)
+archive = tmp/'progress.tar.gz'
+items = [root/'PROGRESS.md', root/'README.md', root/'scripts', root/'runs', root/'logs',
+         root/'Android-Root-Lab-firmware/SH-51A/03.00.06']
+for file in items[:2]:
+    if not file.stat().st_size:
+        raise SystemExit(f'空文件，停止保存 {file.name}')
+with archive.open('xb') as stream:
+    with tarfile.open(fileobj=stream,mode='w:gz') as tar:
+        for path in items:
+            if not path.exists():
+                continue
+            tar.add(path,arcname=str(path.relative_to(root)))
+    stream.flush()
+    os.fsync(stream.fileno())
+with archive.open('rb') as stream:
+    digest = hashlib.file_digest(stream,'sha256').hexdigest()
+lab['save'](tmp/'SHA256SUMS', f'{digest}  {archive.name}\n'.encode())
+final = tmp.with_suffix('')
+tmp.rename(final)
+lab['sync_dir'](target)
+lab['record']('进度归档已保存 '+final.name)
+print(final)

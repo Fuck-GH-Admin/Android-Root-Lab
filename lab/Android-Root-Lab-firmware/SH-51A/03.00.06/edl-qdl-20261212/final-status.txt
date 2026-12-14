@@ -1,0 +1,11 @@
+2026-12-12T23:16:29+08:00
+1-3 04dd:9e02 Sharp Android 480 Mbit/s usbfs
+ro.product.model=SH-51A
+ro.build.version.release=12
+ro.build.display.id=03.00.06
+ro.boot.slot_suffix=_b
+ro.boot.flash.locked=1
+ro.boot.verifiedbootstate=green
+sys.boot_completed=1
+ro.boot.bootreason shutdown,userrequested
+sys.boot.reason shutdown,userrequested

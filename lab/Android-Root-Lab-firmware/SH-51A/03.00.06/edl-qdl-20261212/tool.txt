@@ -1,0 +1,5 @@
+eff21f22b6e30a65acf37913b4648eb349961d1c
+8b4b96aca5ce96dbe02f0b480cdd0269a951e7594c2c80ee5459601594234432  tools/qdl/build/qdl
+       qdl chipinfo
+       qdl reset
+ -T, --slot=T			Set slot number T for multiple storage devices

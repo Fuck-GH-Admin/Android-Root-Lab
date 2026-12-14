@@ -1,0 +1,110 @@
+Slot 1:
+Metadata version: 10.0
+Metadata size: 1192 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: none
+Partition table:
+------------------------
+  Name: system_a
+  Group: group_x_a
+  Attributes: readonly
+  Extents:
+    0 .. 1819247 linear super 2048
+------------------------
+  Name: system_ext_a
+  Group: group_x_a
+  Attributes: readonly
+  Extents:
+    0 .. 3325415 linear super 1821296
+------------------------
+  Name: product_a
+  Group: group_x_a
+  Attributes: readonly
+  Extents:
+    0 .. 6050447 linear super 5146712
+------------------------
+  Name: vendor_a
+  Group: group_y_a
+  Attributes: readonly
+  Extents:
+    0 .. 1398607 linear super 11197160
+------------------------
+  Name: odm_a
+  Group: group_y_a
+  Attributes: readonly
+  Extents:
+    0 .. 638975 linear super 12595768
+------------------------
+  Name: system_b
+  Group: group_x_b
+  Attributes: readonly
+  Extents:
+    0 .. 1819271 linear super 15795200
+------------------------
+  Name: system_ext_b
+  Group: group_x_b
+  Attributes: readonly
+  Extents:
+    0 .. 3325327 linear super 17614472
+------------------------
+  Name: product_b
+  Group: group_x_b
+  Attributes: readonly
+  Extents:
+    0 .. 6050447 linear super 20939800
+------------------------
+  Name: vendor_b
+  Group: group_y_b
+  Attributes: readonly
+  Extents:
+    0 .. 1398607 linear super 26990248
+------------------------
+  Name: odm_b
+  Group: group_y_b
+  Attributes: readonly
+  Extents:
+    0 .. 638975 linear super 28388856
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 1821296: system_a (1819248 sectors)
+super: 1821296 .. 5146712: system_ext_a (3325416 sectors)
+super: 5146712 .. 11197160: product_a (6050448 sectors)
+super: 11197160 .. 12595768: vendor_a (1398608 sectors)
+super: 12595768 .. 13234744: odm_a (638976 sectors)
+super: 15795200 .. 17614472: system_b (1819272 sectors)
+super: 17614472 .. 20939800: system_ext_b (3325328 sectors)
+super: 20939800 .. 26990248: product_b (6050448 sectors)
+super: 26990248 .. 28388856: vendor_b (1398608 sectors)
+super: 28388856 .. 29027832: odm_b (638976 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 16173236224 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: group_x_a
+  Maximum size: 6710886400 bytes
+  Flags: none
+------------------------
+  Name: group_y_a
+  Maximum size: 1342177280 bytes
+  Flags: none
+------------------------
+  Name: group_x_b
+  Maximum size: 6710886400 bytes
+  Flags: none
+------------------------
+  Name: group_y_b
+  Maximum size: 1342177280 bytes
+  Flags: none
+------------------------

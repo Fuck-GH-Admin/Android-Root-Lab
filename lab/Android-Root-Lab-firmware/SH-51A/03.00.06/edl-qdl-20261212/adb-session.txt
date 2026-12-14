@@ -1,0 +1,13 @@
+23:06:58 ADB requested EDL from Android B
+23:07:09 USB 05c6:9008
+23:07:09 chipinfo rc 0
+23:07:09 Sahara protocol version: 2
+23:07:09 HELLO version 2 mode 0
+23:07:09 HW ID reported= True serial reported= True OEM hash reported= True
+23:07:12 reset rc 1
+23:07:12 HELLO version 2 mode 0
+23:07:12 reset acknowledged
+23:07:12 device acknowledged the reset but did not go down
+23:07:12 USB 05c6:9008
+23:08:12 wait ended 05c6:9008
+23:08:16 USB 05c6:9008

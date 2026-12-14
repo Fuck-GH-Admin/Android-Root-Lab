@@ -1,0 +1,29 @@
+[ro.board.platform]: [kona]
+[ro.boot.bootreason]: [shutdown,userrequested]
+[ro.boot.dynamic_partitions]: [true]
+[ro.boot.slot_suffix]: [_b]
+[ro.boot.vbmeta.device_state]: [locked]
+[ro.boot.verifiedbootstate]: [green]
+[ro.bootmode]: [unknown]
+[ro.build.ab_update]: [true]
+[ro.product.model]: [SH-51A]
+android.hardware.boot@1.1-service
+abl_a
+abl_b
+boot_a
+boot_b
+devcfg_a
+devcfg_b
+misc
+recovery_a
+recovery_b
+super
+vbmeta_a
+vbmeta_b
+xbl_a
+xbl_b
+        <name>android.hardware.boot</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.1::IBootControl/default</fqname>
+    </hal>
+</manifest>

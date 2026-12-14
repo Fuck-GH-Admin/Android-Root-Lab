@@ -1,0 +1,12 @@
+2026-12-12T22:51:42+08:00
+480
+../../../../../../../bus/usb/drivers/qcserial
+05c6:9008 bcdUSB=0210 interface=0 class=ff/ff/10
+bulk ep=81 maxpacket=512
+bulk ep=01 maxpacket=512
+kernel_bound=1
+IN LIBUSB_SUCCESS / LIBUSB_TRANSFER_COMPLETED bytes=48
+HELLO version=2 compatible=1 max_length=1024 mode=0
+release LIBUSB_SUCCESS / LIBUSB_TRANSFER_COMPLETED
+../../../../../../../bus/usb/drivers/qcserial
+2026-12-12T22:51:54+08:00
