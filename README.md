@@ -29,6 +29,7 @@ R5G 的骁龙 865、12 GB 内存、256 GB 存储与 1440 × 3168 Pro IGZO 屏幕
 
 | 文件 | 内容 |
 | --- | --- |
+| [R5G 运营商版本与备份风险](reports/2026-12-14-sh51a-backup-risk.md) | 四个版本的更新记录、临时权限风险及恢复条件 |
 | [SH-51A 本机基线](devices/aquos-r5g/baselines/2026-12-12-adb.md) | 原始 README 原样归档 |
 | [SH-51A 官方资料](devices/aquos-r5g/references/official.md) | 规格、支持状态、系统更新与说明书入口 |
 | [SH-51A 源码目录](devices/aquos-r5g/references/source-releases.md) | 13 个 GPL/LGPL 发布版本、版本差异与来源 |
