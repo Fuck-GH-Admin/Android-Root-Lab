@@ -11,6 +11,10 @@
 | [Sharp Android 11 升级说明](https://k-tai.sharp.co.jp/support/osv/docomo/osv11/index.html) | 厂商 | SH-51A 从出厂系统升级的历史 |
 | [Sharp GPL/LGPL 机型目录](https://k-tai.sharp.co.jp/support/developers/oss/index.html) | 厂商 | 按运营商区分的源码索引 |
 
+## 2026-12-14 补录
+
+[docomo 公告历史快照](https://web.archive.org/web/20230604174709/https://www.docomo.ne.jp/support/product_update/sh51a/index.html)现已读到正文，其中列出 2023-04-20 更新及当时最新构建 03.00.06。下节保留首轮核查时的信息范围。新增[按日期对照表](../research/updates.md)、[原厂设计](../research/hardware.md)和[手册与问答页码](../research/manual.md)。
+
 ## 已确认时间线
 
 - 2020-03-25：docomo 发售 SH-51A（运营商产品页）。

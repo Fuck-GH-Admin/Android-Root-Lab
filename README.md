@@ -19,6 +19,12 @@ AQUOS R5G 的独特价值，在于它搭载了一块如今已十分罕见的高�
 
 R5G 的骁龙 865、12 GB 内存、256 GB 存储与 1440 × 3168 Pro IGZO 屏幕是优先研究的原因。改造后须保留显示、刷新率、色彩、通信等关键功能，而非只追求 Root。
 
+## AQUOS R5G 研究资料
+
+[研究资料集](devices/aquos-r5g/research/README.md)以 docomo SH-51A 为主，按来源区分原厂设计、官方手册、开发者访谈、社区观察和本机数据。
+
+[硬件与设计](devices/aquos-r5g/research/hardware.md) · [源码索引](devices/aquos-r5g/research/source-map.md) · [手册页码与问答](devices/aquos-r5g/research/manual.md) · [社区研究](devices/aquos-r5g/research/community.md) · [更新年表](devices/aquos-r5g/research/updates.md) · [固件台账](devices/aquos-r5g/research/search.md) · [检索记录](devices/aquos-r5g/research/queries.md) · [本机样本](devices/aquos-r5g/research/observations.md)
+
 ## SH-51A 实测归档
 
 [实测报告、工具与校验清单](lab/README.md)收录了系统更新查询、A/B 分区、fastbootd、Recovery 和 9008 实验。当前已验证 B 槽正常启动，未验证独立切回 B 的方法。
@@ -45,6 +51,7 @@ R5G 的骁龙 865、12 GB 内存、256 GB 存储与 1440 × 3168 Pro IGZO 屏幕
 devices/
   aquos-r5g/
     baselines/
+    research/
     references/
   huawei-p20-pro/
     references/

@@ -24,6 +24,10 @@
 
 [实测归档与离线复核](../../lab/README.md)包含 5 份启动状态和分区表快照、OTA 调查及 9008 测试。
 
+## 专题资料
+
+[按问题查阅资料集](research/README.md)。查屏幕与相机时可并读[设计资料](research/hardware.md)、[说明书](research/manual.md)和[社区测试](research/community.md)。查系统版本时可对照[年表](research/updates.md)、[检索词与渠道](research/queries.md)、[文件来源](research/search.md)和[本机观察](research/observations.md)。
+
 ## 待确认
 
 原厂完整恢复渠道、当前固件对应源码、官方设备解锁能力、实际屏幕/HDR/刷新率表现、第三方系统兼容性。本机 Root、永久权限和自定义 ROM 均未验证。不同运营商机型不能直接互相替代。

@@ -2,6 +2,7 @@
 
 本目录存放公共平台资料的中文研究摘要及原始链接；机型专属资料在 devices/ 对应目录。核查日期：2026-12-12。
 
+- [AQUOS R5G 专题资料集](../devices/aquos-r5g/research/README.md)（2026-12-14 补录）
 - [Sharp SH-51A 官方资料](../devices/aquos-r5g/references/official.md)
 - [Sharp SH-51A 源码发布表](../devices/aquos-r5g/references/source-releases.md)
 - [Huawei P20 Pro 厂商与社区资料](../devices/huawei-p20-pro/references/official-and-community.md)
